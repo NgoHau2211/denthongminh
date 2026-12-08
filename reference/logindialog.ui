@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>LoginDialog</class>
+ <widget class="QDialog" name="LoginDialog">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>700</width>
+    <height>540</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>FIRE ALARM - Đăng nhập</string>
+  </property>
+  <property name="styleSheet">
+   <string>
+      QDialog { background-color: #07111c; }
+      QFrame#panel { background-color: #101e2a; border-radius: 7px; border: 1px solid #203342; }
+      QLabel { color: #e8eef4; }
+      QLabel#titleLabel { font-size: 23px; font-weight: bold; }
+      QLabel#subtitleLabel { color: #91a2b2; font-size: 10px; }
+      QLabel#logoLabel { color: #ef4444; font-size: 14px; font-weight: bold; }
+      QLineEdit { background-color: #09131d; color: #e8eef4; border: 1px solid #203342; border-radius: 5px; padding: 10px; font-size: 11px; }
+      QLineEdit:focus { border: 1px solid #288de0; }
+      QPushButton { background-color: #087f5b; color: white; border-radius: 4px; padding: 10px; font-weight: bold; font-size: 11px; }
+      QPushButton:pressed { background-color: #065e44; }
+      QPushButton#registerSwitchButton, QPushButton#backToLoginButton, QPushButton#cancelButton { background-color: #3c4c5c; }
+      QPushButton#registerSwitchButton:pressed, QPushButton#backToLoginButton:pressed, QPushButton#cancelButton:pressed { background-color: #2b3844; }
+      QTableWidget { background-color: #0c1823; color: #e8eef4; border: 1px solid #203342; border-radius: 5px; }
+      QHeaderView::section { background-color: #101e2a; color: #91a2b2; border: none; padding: 4px; }
+   </string>
+  </property>
+  <layout class="QVBoxLayout" name="mainLayout">
+   <item>
+    <widget class="QStackedWidget" name="stackedWidget">
+     <property name="currentIndex">
+      <number>0</number>
+     </property>
+     
+     <!-- Page 0: Login -->
+     <widget class="QWidget" name="pageLogin">
+      <layout class="QVBoxLayout" name="loginLayout">
+       <item alignment="Qt::AlignCenter">
+        <widget class="QFrame" name="panel">
+         <property name="minimumSize"><size><width>330</width><height>340</height></size></property>
+         <property name="maximumSize"><size><width>330</width><height>340</height></size></property>
+         <layout class="QVBoxLayout" name="panelLayout">
+          <property name="leftMargin"><number>32</number></property>
+          <property name="rightMargin"><number>32</number></property>
+          <property name="topMargin"><number>32</number></property>
+          <property name="bottomMargin"><number>32</number></property>
+          <property name="spacing"><number>13</number></property>
+          
+          <item>
+           <widget class="QLabel" name="logoLabel">
+            <property name="text"><string>FIRE ALARM SYSTEM</string></property>
+            <property name="alignment"><set>Qt::AlignCenter</set></property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="titleLabel">
+            <property name="text"><string>Đăng nhập hệ thống</string></property>
+            <property name="alignment"><set>Qt::AlignCenter</set></property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="subtitleLabel">
+            <property name="text"><string>Hệ thống giám sát và cảnh báo cháy nổ</string></property>
+            <property name="alignment"><set>Qt::AlignCenter</set></property>
+           </widget>
+          </item>
+          <item><spacer><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeHint"><size><width>10</width><height>10</height></size></property></spacer></item>
+          <item>
+           <widget class="QLineEdit" name="usernameLineEdit">
+            <property name="placeholderText"><string>Tên tài khoản</string></property>
+            <property name="minimumSize"><size><width>0</width><height>39</height></size></property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLineEdit" name="passwordLineEdit">
+            <property name="echoMode"><enum>QLineEdit::Password</enum></property>
+            <property name="placeholderText"><string>Mật khẩu</string></property>
+            <property name="minimumSize"><size><width>0</width><height>39</height></size></property>
+           </widget>
+          </item>
+          <item><spacer><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeHint"><size><width>10</width><height>10</height></size></property></spacer></item>
+          <item>
+           <widget class="QPushButton" name="loginButton">
+            <property name="text"><string>ĐĂNG NHẬP</string></property>
+            <property name="minimumSize"><size><width>0</width><height>40</height></size></property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="registerSwitchButton">
+            <property name="text"><string>Đăng ký tài khoản mới</string></property>
+            <property name="minimumSize"><size><width>0</width><height>38</height></size></property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item row="2" column="2">
+        <spacer name="vs1"><property name="orientation"><enum>Qt::Vertical</enum></property></spacer>
+       </item>
+      </layout>
+     </widget>
+     
+     <!-- Page 1: Register -->
+     <widget class="QWidget" name="pageRegister">
+      <layout class="QVBoxLayout" name="registerLayout">
+       <item alignment="Qt::AlignCenter">
+        <widget class="QFrame" name="panel_2">
+         <property name="minimumSize"><size><width>330</width><height>365</height></size></property>
+         <property name="maximumSize"><size><width>330</width><height>365</height></size></property>
+         <layout class="QVBoxLayout" name="regPanelLayout">
+          <property name="leftMargin"><number>32</number></property>
+          <property name="rightMargin"><number>32</number></property>
+          <property name="topMargin"><number>32</number></property>
+          <property name="bottomMargin"><number>32</number></property>
+          <property name="spacing"><number>13</number></property>
+          
+          <item>
+           <widget class="QLabel" name="titleLabel">
+            <property name="text"><string>Tạo tài khoản user</string></property>
+            <property name="alignment"><set>Qt::AlignCenter</set></property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="subtitleLabel">
+            <property name="text"><string>Tài khoản đăng ký sẽ được vào dashboard thiết bị</string></property>
+            <property name="alignment"><set>Qt::AlignCenter</set></property>
+           </widget>
+          </item>
+          <item><spacer><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeHint"><size><width>10</width><height>10</height></size></property></spacer></item>
+          <item>
+           <widget class="QLineEdit" name="regUsernameLineEdit">
+            <property name="placeholderText"><string>Tên tài khoản</string></property>
+            <property name="minimumSize"><size><width>0</width><height>39</height></size></property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLineEdit" name="regPasswordLineEdit">
+            <property name="echoMode"><enum>QLineEdit::Password</enum></property>
+            <property name="placeholderText"><string>Mật khẩu</string></property>
+            <property name="minimumSize"><size><width>0</width><height>39</height></size></property>
+           </widget>
+          </item>
+          <item><spacer><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeHint"><size><width>10</width><height>10</height></size></property></spacer></item>
+          <item>
+           <widget class="QPushButton" name="registerButton">
+            <property name="text"><string>ĐĂNG KÝ</string></property>
+            <property name="minimumSize"><size><width>0</width><height>38</height></size></property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="backToLoginButton">
+            <property name="text"><string>Quay lại đăng nhập</string></property>
+            <property name="minimumSize"><size><width>0</width><height>38</height></size></property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+     
+     <!-- Page 2: Admin Dashboard -->
+     <widget class="QWidget" name="pageAdmin">
+      <layout class="QVBoxLayout" name="adminLayout">
+       <item>
+        <widget class="QLabel" name="adminTitleLabel">
+         <property name="text"><string>Quản trị tài khoản</string></property>
+         <property name="objectName"><string>titleLabel</string></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QTableWidget" name="userTableWidget">
+         <property name="selectionBehavior"><enum>QAbstractItemView::SelectRows</enum></property>
+         <property name="selectionMode"><enum>QAbstractItemView::SingleSelection</enum></property>
+         <attribute name="horizontalHeaderStretchLastSection"><bool>true</bool></attribute>
+         <column><property name="text"><string>ID</string></property></column>
+         <column><property name="text"><string>Tên đăng nhập</string></property></column>
+         <column><property name="text"><string>Mật khẩu</string></property></column>
+        </widget>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="adminButtonsLayout">
+         <item>
+          <widget class="QPushButton" name="addUserButton">
+           <property name="text"><string>Thêm</string></property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="editUserButton">
+           <property name="text"><string>Sửa</string></property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="deleteUserButton">
+           <property name="text"><string>Xóa</string></property>
+           <property name="objectName"><string>deleteUserButton</string></property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <widget class="QPushButton" name="cancelButton">
+         <property name="text"><string>Đăng xuất</string></property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+     
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

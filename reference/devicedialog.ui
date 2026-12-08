@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>DeviceDialog</class>
+ <widget class="QDialog" name="DeviceDialog">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>700</width>
+    <height>500</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Quản lý thiết bị</string>
+  </property>
+  <property name="styleSheet">
+   <string>
+      QDialog { background-color: #07111c; }
+      QLabel#titleLabel { color: #e8eef4; font-size: 20px; font-weight: bold; }
+      QPushButton { background-color: #087f5b; color: white; border-radius: 4px; padding: 8px; font-weight: bold; font-size: 11px; }
+      QPushButton:pressed { background-color: #065e44; }
+      QPushButton#deleteDeviceButton, QPushButton#closeButton { background-color: #3c4c5c; }
+      QPushButton#deleteDeviceButton:pressed, QPushButton#closeButton:pressed { background-color: #2b3844; }
+      QPushButton#scanDeviceButton { background-color: #288de0; }
+      QPushButton#scanDeviceButton:pressed { background-color: #1c65b5; }
+      QTableWidget { background-color: #0c1823; color: #e8eef4; border: 1px solid #203342; border-radius: 5px; gridline-color: #203342; }
+      QHeaderView::section { background-color: #101e2a; color: #91a2b2; border: none; padding: 4px; font-weight: bold; }
+   </string>
+  </property>
+  <layout class="QVBoxLayout" name="verticalLayout">
+   <property name="leftMargin"><number>20</number></property>
+   <property name="topMargin"><number>20</number></property>
+   <property name="rightMargin"><number>20</number></property>
+   <property name="bottomMargin"><number>20</number></property>
+   
+   <item>
+    <layout class="QHBoxLayout" name="headerLayout">
+     <item>
+      <widget class="QLabel" name="titleLabel">
+       <property name="text"><string>Thiết bị của tôi</string></property>
+      </widget>
+     </item>
+     <item>
+      <spacer><property name="orientation"><enum>Qt::Horizontal</enum></property></spacer>
+     </item>
+     <item>
+      <widget class="QPushButton" name="scanDeviceButton">
+       <property name="text"><string>Quét thiết bị</string></property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="addDeviceButton">
+       <property name="text"><string>+ Thêm thiết bị</string></property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   
+   <item>
+    <widget class="QTableWidget" name="deviceTableWidget">
+     <property name="selectionBehavior">
+      <enum>QAbstractItemView::SelectRows</enum>
+     </property>
+     <property name="selectionMode">
+      <enum>QAbstractItemView::SingleSelection</enum>
+     </property>
+     <attribute name="horizontalHeaderStretchLastSection">
+      <bool>true</bool>
+     </attribute>
+     <column>
+      <property name="text">
+       <string>ID</string>
+      </property>
+     </column>
+     <column>
+      <property name="text">
+       <string>Tên thiết bị</string>
+      </property>
+     </column>
+     <column>
+      <property name="text">
+       <string>Loại</string>
+      </property>
+     </column>
+     <column>
+      <property name="text">
+       <string>Ghi chú</string>
+      </property>
+     </column>
+    </widget>
+   </item>
+   
+   <item>
+    <layout class="QHBoxLayout" name="footerLayout">
+     <item>
+      <spacer><property name="orientation"><enum>Qt::Horizontal</enum></property></spacer>
+     </item>
+     <item>
+      <widget class="QPushButton" name="deleteDeviceButton">
+       <property name="text"><string>Xóa thiết bị</string></property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="closeButton">
+       <property name="text"><string>Đóng</string></property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

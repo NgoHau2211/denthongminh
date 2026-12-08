@@ -1,0 +1,326 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>900</width>
+    <height>650</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Hệ thống cảnh báo cháy - MQTT Dashboard</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+    <layout class="QVBoxLayout" name="verticalLayout">
+     <item>
+      <widget class="QLabel" name="titleLabel">
+      <property name="text">
+       <string>HỆ THỐNG CẢNH BÁO CHÁY</string>
+      </property>
+      <property name="alignment">
+       <set>Qt::AlignCenter</set>
+      </property>
+      <property name="minimumSize">
+       <size>
+        <width>0</width>
+        <height>56</height>
+       </size>
+      </property>
+      </widget>
+     </item>
+     <item>
+      <layout class="QHBoxLayout" name="mainLayout">
+      <item>
+       <layout class="QVBoxLayout" name="leftColumn">
+        <item>
+        <widget class="QGroupBox" name="group_flame">
+         <property name="title">
+          <string>Cảm biến lửa (Flame Sensor)</string>
+         </property>
+         <layout class="QVBoxLayout" name="flameLayout">
+          <item>
+          <widget class="QLabel" name="fireIcon">
+           <property name="text">
+            <string>🔥</string>
+           </property>
+           <property name="alignment">
+            <set>Qt::AlignCenter</set>
+           </property>
+          </widget>
+          </item>
+          <item>
+          <widget class="QLabel" name="fireStatusLabel">
+           <property name="text">
+            <string>KHÔNG PHÁT HIỆN</string>
+           </property>
+           <property name="alignment">
+            <set>Qt::AlignCenter</set>
+           </property>
+          </widget>
+          </item>
+         </layout>
+        </widget>
+        </item>
+        <item>
+        <widget class="QGroupBox" name="group_gas">
+         <property name="title">
+          <string>Cảm biến khí (MQ-2)</string>
+         </property>
+         <layout class="QVBoxLayout" name="gasLayout">
+          <item>
+          <widget class="QLabel" name="gasIcon">
+           <property name="text">
+            <string>🫧</string>
+           </property>
+           <property name="alignment">
+            <set>Qt::AlignCenter</set>
+           </property>
+          </widget>
+          </item>
+          <item>
+          <layout class="QHBoxLayout" name="gasValueLayout">
+           <item>
+            <widget class="QLabel" name="gasValueLabel">
+            <property name="text">
+             <string>---</string>
+            </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QProgressBar" name="gasProgressBar">
+            <property name="minimum">
+             <number>0</number>
+            </property>
+            <property name="maximum">
+             <number>1</number>
+            </property>
+            <property name="value">
+             <number>0</number>
+            </property>
+            </widget>
+           </item>
+          </layout>
+          </item>
+         </layout>
+        </widget>
+        </item>
+        <item>
+        <widget class="QGroupBox" name="group_buzzer">
+         <property name="title">
+          <string>Còi Buzzer</string>
+         </property>
+         <layout class="QVBoxLayout" name="buzzerLayout">
+          <item>
+          <widget class="QLabel" name="buzzerIcon">
+           <property name="text">
+            <string>🔊</string>
+           </property>
+           <property name="alignment">
+            <set>Qt::AlignCenter</set>
+           </property>
+          </widget>
+          </item>
+          <item>
+          <widget class="QLabel" name="buzzerStatusLabel">
+           <property name="text">
+            <string>OFF</string>
+           </property>
+           <property name="alignment">
+            <set>Qt::AlignCenter</set>
+           </property>
+          </widget>
+          </item>
+         </layout>
+        </widget>
+        </item>
+       </layout>
+      </item>
+      <item>
+       <widget class="QWidget" name="centerColumn">
+        <layout class="QVBoxLayout" name="centerLayout">
+        <item>
+         <widget class="QLabel" name="bigAlarmLabel">
+          <property name="text">
+          <string>🔥 FIRE ALARM 🔥</string>
+          </property>
+          <property name="alignment">
+          <set>Qt::AlignCenter</set>
+          </property>
+          <property name="visible">
+          <bool>false</bool>
+          </property>
+          <property name="minimumSize">
+          <size>
+           <width>300</width>
+           <height>120</height>
+          </size>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="systemStatusLabel">
+          <property name="text">
+          <string>Trạng thái: Chờ kết nối...</string>
+          </property>
+          <property name="alignment">
+          <set>Qt::AlignCenter</set>
+          </property>
+         </widget>
+        </item>
+        </layout>
+       </widget>
+      </item>
+      <item>
+       <widget class="QGroupBox" name="rightColumn">
+        <property name="title">
+        <string>Bảng điều khiển</string>
+        </property>
+        <layout class="QVBoxLayout" name="controlLayout">
+        <item>
+         <widget class="QLabel" name="espStatusLabel">
+          <property name="text">
+          <string>ESP32: Disconnected</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="mqttStatusLabel">
+          <property name="text">
+          <string>MQTT: Disconnected</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="rssiLabel">
+          <property name="text">
+          <string>WiFi RSSI: ---</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="uptimeLabel">
+          <property name="text">
+          <string>Uptime: ---</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+          <spacer name="controlSpacer">
+           <property name="orientation">
+            <enum>Qt::Vertical</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>20</width>
+             <height>10</height>
+            </size>
+           </property>
+          </spacer>
+        </item>
+        <item>
+         <widget class="QPushButton" name="startButton">
+          <property name="text">
+          <string>▶ Start Monitoring</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPushButton" name="stopButton">
+          <property name="text">
+          <string>⏹ Stop Monitoring</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPushButton" name="resetAlarmButton">
+          <property name="text">
+          <string>🔄 Reset Alarm</string>
+          </property>
+         </widget>
+        </item>
+          <item>
+           <widget class="QPushButton" name="alarmHistoryButton">
+            <property name="text">
+            <string>Lịch sử cảnh báo</string>
+            </property>
+           </widget>
+          </item>
+        <item>
+         <widget class="QPushButton" name="deviceManageButton">
+          <property name="text">
+          <string>⚙ Quản lý thiết bị</string>
+          </property>
+         </widget>
+        </item>
+          <item>
+           <widget class="QPushButton" name="logoutButton">
+            <property name="text">
+            <string>🚪 Đăng xuất</string>
+            </property>
+           </widget>
+          </item>
+        </layout>
+       </widget>
+      </item>
+      </layout>
+     </item>
+     <item>
+      <layout class="QHBoxLayout" name="bottomLayout">
+      <item>
+       <widget class="QTableWidget" name="logTable">
+        <property name="columnCount">
+        <number>3</number>
+        </property>
+        <property name="rowCount">
+        <number>0</number>
+        </property>
+        <column>
+        <property name="text">
+         <string>Thời gian</string>
+        </property>
+        </column>
+        <column>
+        <property name="text">
+         <string>Thiết bị</string>
+        </property>
+        </column>
+        <column>
+        <property name="text">
+         <string>Trạng thái</string>
+        </property>
+        </column>
+       </widget>
+      </item>
+      <item>
+       <layout class="QVBoxLayout" name="rightBottomLayout">
+        <item>
+        <widget class="QLabel" name="clockLabel">
+         <property name="text">
+          <string>00:00:00</string>
+         </property>
+        </widget>
+        </item>
+       </layout>
+      </item>
+      </layout>
+     </item>
+    </layout>
+  </widget>
+  <widget class="QMenuBar" name="menubar">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>900</width>
+     <height>22</height>
+    </rect>
+   </property>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

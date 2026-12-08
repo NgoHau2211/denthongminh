@@ -1,0 +1,21 @@
+# Build directories
+build/
+build-test/
+.codex-build-pi/
+reference/build/
+reference/build_tests/
+
+# Qt Creator local files
+CMakeLists.txt.user*
+reference/CMakeLists.txt.user*
+
+# Runtime database files
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+
+# Editor / OS junk
+.DS_Store
+*.swp
+*~
